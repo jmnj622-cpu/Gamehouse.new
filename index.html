@@ -263,7 +263,7 @@ function wall(ax,c,a0,a1,gaps,y0,h,col){const t=.3;let p=a0;gaps.sort((u,v)=>u[0
  for(const [g,w,ty] of gaps){seg(p,g-w/2,h);if(ty==='win')seg(g-w/2,g+w/2,1);p=g+w/2}seg(p,a1,h)}
 // ground (hole for the basement stairs)
 const gm=mat(0x2c3226,1);
-[[-80,-8,-80,80],[8,80,-80,80],[-8,8,-80,28],[-8,-2.5,28,34],[2.5,8,28,34],[-8,8,66,80]].forEach(([a,b,c,d])=>{const m=new T.Mesh(new T.PlaneGeometry(b-a,d-c),gm);m.rotation.x=-Math.PI/2;m.position.set((a+b)/2,-.01,(c+d)/2);m.receiveShadow=true;scene.add(m)});
+[[-80,-8,-80,80],[8,80,-80,80],[-8,8,-80,28],[-8,-2.5,28,34],[2.5,8,28,34],].forEach(([a,b,c,d])=>{const m=new T.Mesh(new T.PlaneGeometry(b-a,d-c),gm);m.rotation.x=-Math.PI/2;m.position.set((a+b)/2,-.01,(c+d)/2);m.receiveShadow=true;scene.add(m)});
 const slab=(x0,x1,z0,z1,y,c)=>wbox(x0,x1,z0,z1,y-.4,y,c,0);
 slab(-12,12,-12,12,0,0x4a4238);slab(-8,8,-30,-12,0,0x3f3a46);slab(12,28,-8,8,0,0x4d4a40);slab(-8,8,12,28,0,0x3c403c);slab(-28,-12,-8,8,0,0x3a3436);slab(-8,8,-52,-36,4,0x4a3a34);slab(-8,8,34,50,-4,0x34383a);slab(28,44,-8,8,0,0x4a4440);slab(-44,-28,-8,8,0,0x3c3a44);slab(-8,8,-68,-52,4,0x443a38);slab(-8,8,-84,-68,4,0x41434a);
 slab(-24,-8,-84,-68,4,0x49434a);slab(8,24,-84,-68,4,0x49434a);slab(-8,8,-100,-84,4,0x45434a);
