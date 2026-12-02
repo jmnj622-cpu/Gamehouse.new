@@ -1,0 +1,23 @@
+name: Prepare Zombie House downloads
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package itch.io build
+        run: zip -j zombie_house_itchio.zip index.html
+      - name: Upload downloadable files
+        uses: actions/upload-artifact@v4
+        with:
+          name: zombie-house-downloads
+          path: |
+            index.html
+            zombie_house_itchio.zip
+          retention-days: 7
