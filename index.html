@@ -850,7 +850,7 @@ function awardRoundPoints(round){if(round>lastCharacterRewardRound){let gained=0
 let lastCharacterRewardRound=1;
 function renderCharacterMenu(){const p=$('charPoints');if(p)p.textContent=characterPoints;document.querySelectorAll('#premiumChars .charBtn').forEach(b=>{const k=b.dataset.char,c=PREMIUM_CHARS[k],owned=unlockedCharacters.includes(k);b.classList.toggle('locked',!owned);const small=b.querySelector('small');if(small)small.textContent=owned?'تم الفتح ✓':c.cost+' نقطة';});document.querySelectorAll('.charBtn').forEach(b=>b.classList.toggle('selected',b.dataset.char===selectedCharacter));const pc=$('premiumChars');if(pc&&!pc.querySelector('[data-char="allround"]')){const b=document.createElement('button');b.className='b charBtn premiumCard';b.dataset.char='allround';b.innerHTML='<span class="charIcon">🪖</span><span>الكل في الكل</span><small>10000 نقطة</small>';b.addEventListener('click',()=>chooseCharacter('allround'));pc.appendChild(b);}}
 
-const me={x:0,z:3,y:0,a:0,fa:0,hp:100,rel:0,cd:0,dead:0,rr:0,wk:'pistol',own:['pistol','knife'],am:{pistol:12,knife:1},up:{},up2:{},pk:{},kc:0,rs:{pistol:12,knife:0},mo:0,ph:0,idle:2,rk:0,char:'normal',specialAmmo:2,sledgeStreak:0,sledgeBuff:0},meMesh=human2(0xcc7a3a);
+const me={x:0,z:3,y:0,a:0,fa:0,hp:100,rel:0,cd:0,dead:0,downed:0,downAt:0,rr:0,wk:'pistol',own:['pistol','knife'],am:{pistol:12,knife:1},up:{},up2:{},pk:{},kc:0,rs:{pistol:12,knife:0},mo:0,ph:0,idle:2,rk:0,char:'normal',specialAmmo:2,sledgeStreak:0,sledgeBuff:0},meMesh=human2(0xcc7a3a);
 function moneyBoost(v){return Math.round(v*(me.pk.cash5?5:1))}
 const los=o=>losP(me.x,me.z,o.x,o.z);
 const inf=k=>me.up[k]||k==='raygun'||k==='thunder'||(k==='hammer'&&me.char==='sledge'&&me.sledgeBuff>0);
