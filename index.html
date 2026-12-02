@@ -1591,7 +1591,7 @@ function step(dt){const host=isHost();if(room&&me.downed){const elapsed=(Date.no
    m.position.set(target.x,target.y,target.z);
    const sp=Math.min(1,Math.hypot(dx,dz)/Math.max(.001,dt)/5),ma=Math.atan2(dx,dz),pr=target.r,fa=sp>.08&&pr?ma:target.a;
    if(ud.sw>0)ud.sw-=dt;ud.ph+=dt*10*sp;pose(m,ud.ph,sp,sp>.08?wr(ma-fa):0,pr);
-   m.rotation.y=fa;m.visible=target.hp>0||!!p.presence.downed;m.scale.set(target.ch==='hamo'?1.42:target.ch==='mohamed'?.78:target.ch==='sledge'?1.04:target.ch==='tank'?1.12:1,1,target.ch==='hamo'?1.25:target.ch==='mohamed'?.88:1);if(ud.avatarChar!==target.ch){ud.avatarChar=target.ch;const ac=target.ch==='sledge'?0x27313b:target.ch==='mohamed'?0x3e6685:target.ch==='hamo'?0x8a633e:target.ch==='scout'?0x397c54:target.ch==='medic'?0xe8eee8:target.ch==='tank'?0x596875:target.ch==='ranger'?0x39475f:target.ch==='engineer'?0x9a743c:0x4aa3ff;styleAvatar(m,target.ch,ac)}setGun(m,target.w,target.u);
+   m.rotation.y=fa;m.rotation.z=p.presence.downed?1.25:0;m.visible=target.hp>0||!!p.presence.downed;m.scale.set(target.ch==='hamo'?1.42:target.ch==='mohamed'?.78:target.ch==='sledge'?1.04:target.ch==='tank'?1.12:1,1,target.ch==='hamo'?1.25:target.ch==='mohamed'?.88:1);if(ud.avatarChar!==target.ch){ud.avatarChar=target.ch;const ac=target.ch==='sledge'?0x27313b:target.ch==='mohamed'?0x3e6685:target.ch==='hamo'?0x8a633e:target.ch==='scout'?0x397c54:target.ch==='medic'?0xe8eee8:target.ch==='tank'?0x596875:target.ch==='ranger'?0x39475f:target.ch==='engineer'?0x9a743c:0x4aa3ff;styleAvatar(m,target.ch,ac)}setGun(m,target.w,target.u);
   }}
  for(const [k,m] of PM)if(!live.has(k)){scene.remove(m);PM.delete(k)}
  for(let i=tracers.length-1;i>=0;i--){tracers[i].t-=dt;if(tracers[i].t<=0){scene.remove(tracers[i].l);tracers.splice(i,1)}}
