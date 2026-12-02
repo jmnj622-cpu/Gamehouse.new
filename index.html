@@ -90,6 +90,25 @@ canvas{position:absolute;left:0;top:0;display:block}
 @media(min-width:700px) and (min-height:500px){#pickerLayout{grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);align-items:stretch}#pickerPreview{height:clamp(230px,36vh,360px)}#pickerStats{align-self:stretch;padding:14px}#pickerStatLines{grid-template-columns:1fr 1fr;font-size:14px}#pickerLists #charSelect,#pickerLists #premiumChars{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-height:470px) and (orientation:landscape){#pickerLayout{grid-template-columns:minmax(0,1fr) minmax(220px,.9fr)}#pickerPreview{height:180px;min-height:150px}#pickerLists #charSelect,#pickerLists #premiumChars{grid-template-columns:repeat(6,minmax(0,1fr))}#pickerLists .charBtn{min-height:56px}#pickerActions{padding-top:6px;padding-bottom:6px}}
 
+/* V103: compact, touch-scrollable in-game camera panel */
+#cameraPanel{
+ width:min(250px,84vw)!important;
+ max-height:min(68dvh,520px)!important;
+ overflow-x:hidden!important;
+ overflow-y:auto!important;
+ padding:9px!important;
+ font-size:12px!important;
+ touch-action:pan-y!important;
+ overscroll-behavior:contain;
+ -webkit-overflow-scrolling:touch;
+ scrollbar-width:thin;
+}
+#cameraPanel>label{margin:6px 0!important}
+#cameraPanel>div{margin:7px 0!important}
+#cameraPanel input[type="range"]{touch-action:pan-y!important}
+@media(max-height:520px){
+ #cameraPanel{max-height:calc(100dvh - 76px)!important;top:48px!important}
+}
 #graphicsPanel{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:16px;background:#000c;touch-action:pan-y}
 #graphicsCard{width:min(460px,94vw);max-height:88dvh;overflow:auto;padding:20px;border:1px solid #9eb2c4;border-radius:20px;background:linear-gradient(160deg,#263543,#0c1219);box-shadow:0 18px 55px #000c;display:flex;flex-direction:column;gap:12px;touch-action:pan-y}
 #graphicsCard h2{margin:0;color:#ffe0a0;font-size:23px}
