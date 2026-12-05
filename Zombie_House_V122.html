@@ -2183,7 +2183,7 @@ renderCharacterMenu();
 
 
 function loop(){requestAnimationFrame(loop);zombiePathBudget=1;if(!Number.isFinite(me.mo)||me.mo<0)me.mo=0;const now=performance.now(),dt=Math.min(.05,(now-t0)/1000);t0=now;fpsFrames++;if(now-fpsStamp>=1000){const fps=Math.round(fpsFrames*1000/(now-fpsStamp));fpsFrames=0;fpsStamp=now;$('perfHud').dataset.fps=String(fps);if(playing)updatePerfLabel();
- if(playing&&adaptivePerformance&&!document.hidden&&graphicsQuality<6){
+ if(playing&&adaptivePerformance&&!document.hidden){
   if(fps<36){adaptiveSlow++;adaptiveFast=0}else if(fps>53){adaptiveFast++;adaptiveSlow=0}else{adaptiveSlow=0;adaptiveFast=0}
   if(adaptiveSlow>=2){const floor=touch ? .62 : .72;const next=Math.max(floor,renderScale-.09);if(next<renderScale){renderScale=next;applyRenderScale()}adaptiveSlow=0}
   else if(adaptiveFast>=7){const cap=touch ? .98 : 1.12;const next=Math.min(cap,renderScale+.035);if(next>renderScale){renderScale=next;applyRenderScale()}adaptiveFast=0}
