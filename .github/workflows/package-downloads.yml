@@ -11,6 +11,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check V121 JavaScript syntax
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("Zombie_House_V121.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script>([\\s\\S]*?)</script>", html)
+          if len(scripts) != 1:
+              raise SystemExit(f"Expected one inline game script, found {len(scripts)}")
+          Path("/tmp/zombie-house-v121.js").write_text(scripts[0], encoding="utf-8")
+          PY
+          node --check /tmp/zombie-house-v121.js
       - name: Prepare clearly named player downloads
         run: |
           cp index.html "Zombie House.html"
