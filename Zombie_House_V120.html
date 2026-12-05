@@ -1888,19 +1888,19 @@ rlXp=function(o){if(me.char==='giga'&&RL.on)RL.xp+=((o.ty==='b'?10:(o.ty==='s'||
 
 function zhGigaMoaiModel(pos,index){
  const g=new T.Group(),stone=new T.MeshStandardMaterial({color:0x77766e,roughness:1}),dark=new T.MeshStandardMaterial({color:0x454640,roughness:1}),glow=new T.MeshBasicMaterial({color:0x9eefff});
- const base=new T.Mesh(new T.CylinderGeometry(1.15,1.32,.42,18),dark);base.position.y=.21;g.add(base);
+ const baseGlow=new T.Mesh(new T.TorusGeometry(1.48,.095,12,64),new T.MeshBasicMaterial({color:0xffd34e,transparent:true,opacity:0,depthWrite:false}));baseGlow.rotation.x=Math.PI/2;baseGlow.position.y=.12;g.add(baseGlow);const base=new T.Mesh(new T.CylinderGeometry(1.15,1.32,.42,32),dark);base.position.y=.21;g.add(base);
  const body=new T.Mesh(new T.CylinderGeometry(.72,.95,2.35,18,3),stone);body.position.y=1.55;body.scale.z=.74;g.add(body);
  const head=new T.Mesh(new T.SphereGeometry(.72,28,20),stone);head.scale.set(.78,1.18,.72);head.position.set(0,2.75,.02);g.add(head);
  const brow=new T.Mesh(new T.BoxGeometry(.82,.16,.15),dark);brow.position.set(0,2.94,.55);g.add(brow);
  const nose=new T.Mesh(new T.BoxGeometry(.22,.55,.2),stone);nose.position.set(0,2.62,.64);g.add(nose);
  const chin=new T.Mesh(new T.BoxGeometry(.52,.24,.16),dark);chin.position.set(0,2.26,.52);g.add(chin);
  for(const side of [-1,1]){const eye=new T.Mesh(new T.SphereGeometry(.065,12,10),glow);eye.position.set(side*.23,2.88,.59);eye.visible=false;g.add(eye)}
- const rune=new T.Mesh(new T.TorusGeometry(.18,.035,8,28),new T.MeshBasicMaterial({color:0x67e4ff}));rune.position.set(0,3.52,.02);g.add(rune);rune.visible=false;g.userData={rune,index};g.position.set(pos.x,pos.y||0,pos.z);scene.add(g);return g;
+ const rune=new T.Mesh(new T.TorusGeometry(.18,.035,8,28),new T.MeshBasicMaterial({color:0x67e4ff}));rune.position.set(0,3.52,.02);g.add(rune);rune.visible=false;g.userData={rune,index,baseGlow};g.position.set(pos.x,(pos.y||0)-1.15,pos.z);scene.add(g);return g;
 }
 function zhGigaLabel(text,x,y,z){const l=label(text);l.position.set(x,y,z);l.renderOrder=24;scene.add(l);return l}
 function zhGigaSetLabelText(sprite,text){if(!sprite||!sprite.material||!sprite.material.map)return;const c=sprite.material.map.image;if(!c||!c.getContext)return;const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.fillStyle='#000b';x.fillRect(0,0,c.width,c.height);x.fillStyle='#ffd166';x.font='bold 25px system-ui';x.textAlign='center';text.split('|').forEach((v,i)=>x.fillText(v,128,37+i*34));sprite.material.map.needsUpdate=true}
-function zhGigaTile(parent,x,z,index,size=5.6){const g=new T.Group();const plate=new T.Mesh(new T.BoxGeometry(size,.16,size),new T.MeshStandardMaterial({color:0x303a43,roughness:.8,metalness:.25,emissive:0x071018,emissiveIntensity:.25}));plate.position.y=.08;g.add(plate);const ring=new T.Mesh(new T.BoxGeometry(size-.38,.04,size-.38),new T.MeshBasicMaterial({color:0x4b6b7c,transparent:true,opacity:.32}));ring.position.y=.18;g.add(ring);const light=new T.PointLight(0x52d8ff,0,7);light.position.y=1.1;g.add(light);const bar=new T.Mesh(new T.BoxGeometry(.26,.11,size*.62),new T.MeshBasicMaterial({color:0x79eaff,transparent:true,opacity:.0}));bar.position.y=.24;g.add(bar);g.position.set(x,gy(x,z),z);g.userData={index,light,bar,plate,ring,baseColor:0x303a43};parent.add(g);return g}
-function zhGigaPulseTile(tile,on){if(!tile)return;tile.userData.light.intensity=on?2.8:0;tile.userData.bar.material.opacity=on?.95:.04;tile.userData.plate.material.emissive.setHex(on?0x1c9ed0:0x071018);tile.userData.plate.material.emissiveIntensity=on?1.2:.25;tile.userData.ring.material.opacity=on?.9:.32}
+function zhGigaTile(parent,x,z,index,size=5.6){const g=new T.Group();const plate=new T.Mesh(new T.CircleGeometry(size*.46,48),new T.MeshStandardMaterial({color:0x26343a,roughness:.9,metalness:.08,transparent:true,opacity:0,emissive:0x071018,emissiveIntensity:.25,depthWrite:false}));plate.rotation.x=-Math.PI/2;plate.position.y=.035;g.add(plate);const ring=new T.Mesh(new T.TorusGeometry(size*.43,.055,8,64),new T.MeshBasicMaterial({color:0x4b6b7c,transparent:true,opacity:0,depthWrite:false}));ring.rotation.x=Math.PI/2;ring.position.y=.11;g.add(ring);const light=new T.PointLight(0xffd34e,0,9,2);light.position.y=1.1;g.add(light);const bar=new T.Mesh(new T.CircleGeometry(size*.31,48),new T.MeshBasicMaterial({color:0xffe18a,transparent:true,opacity:0,depthWrite:false}));bar.rotation.x=-Math.PI/2;bar.position.y=.055;g.add(bar);g.position.set(x,gy(x,z),z);g.userData={index,light,bar,plate,ring,baseColor:0x26343a};parent.add(g);return g}
+function zhGigaPulseTile(tile,on){if(!tile)return;tile.userData.light.intensity=on?3.8:0;tile.userData.bar.material.opacity=on?.42:0;tile.userData.plate.material.opacity=on?.78:0;tile.userData.plate.material.emissive.setHex(on?0xffc83d:0x071018);tile.userData.plate.material.emissiveIntensity=on?1.65:.15;tile.userData.ring.material.opacity=on?.78:0}
 function zhGigaMakeRoom(){
  if(zhGigaPuzzleRoom)return;
  const g=new T.Group();zhGigaPuzzleRoom=g;const floorMat=new T.MeshStandardMaterial({color:0x343d43,roughness:.94}),wallMat=new T.MeshStandardMaterial({color:0x39434a,roughness:.92}),trim=new T.MeshStandardMaterial({color:0x9d844a,metalness:.55,roughness:.36});
@@ -1945,17 +1945,17 @@ function zhGigaSetupQuest(){
  zhGigaRoomTiles.forEach(t=>zhGigaPulseTile(t,false));zhGigaCenterPads.forEach(t=>zhGigaPulseTile(t,false));zhGigaPuzzleRoom.visible=false;zhGigaUpperRoom.visible=false;zhGigaPuzzleRoom.userData.entryGate.visible=true;zhGigaPuzzleRoom.userData.secondGate.visible=true;zhGigaSyncRoomWalls();
  const p1=[{x:-7,z:-7,y:0},{x:7,z:-6,y:0},{x:-7,z:7,y:0},{x:7,z:7,y:0},{x:0,z:-8,y:0}][Math.floor(Math.random()*5)];
  const p2=[{x:34,z:-5,y:0},{x:38,z:0,y:0},{x:34,z:5,y:0},{x:31,z:0,y:0}][Math.floor(Math.random()*4)];
- const poses=[p1,p2,{x:0,z:-92,y:4}];
+ const poses=[p1,p2,{x:-63,z:-59,y:4}];
  // The third statue is placed in the topmost upstairs room (Y=4), not outside the map.
  if(DS[10]&&DS[10].lb)zhGigaSetLabelText(DS[10].lb,'القاعة العلوية|ممر المواي');if(DS[13]&&DS[13].lb)zhGigaSetLabelText(DS[13].lb,'غرفة المواي الثالث|مجانًا');
- for(let i=0;i<3;i++){const mesh=zhGigaMoaiModel(poses[i],i),tag=zhGigaLabel('المواي '+(i+1)+' | E',poses[i].x,poses[i].y+4.25,poses[i].z);zhGigaQuest.moai.push({mesh,tag,pos:poses[i],active:false})}
+ for(let i=0;i<3;i++){const mesh=zhGigaMoaiModel(poses[i],i),tag=zhGigaLabel('المواي '+(i+1)+' | E',poses[i].x,poses[i].y+4.25,poses[i].z);zhGigaQuest.moai.push({mesh,tag,pos:poses[i],active:false,animT:-1})}
  secretDoorUnlocked=false;secretDoorGroup.visible=true;secretLabel.visible=true;secretDoor.material.emissiveIntensity=.8;secretLabel.material.opacity=1;zhGigaSetLabelText(secretLabel,'باب المواي السري|فعّل التماثيل الثلاثة');note('ابحث عن تماثيل المواي الثلاثة: اثنان في الخريطة والثالث في آخر غرفة بالدور العلوي',5);
 }
 function zhGigaShowSequence(inside=false){
  const arr=inside?zhGigaRoomTiles:zhGigaCenterPads;arr.forEach(t=>zhGigaPulseTile(t,false));zhGigaQuest.phase=inside?'replay':'preview';zhGigaQuest.previewIndex=0;zhGigaQuest.previewClock=.35;zhGigaQuest.progress=0;zhGigaQuest.lastTile=-1;
  note(inside?'احفظ ترتيب الأضواء مرة أخرى':'احفظ ترتيب الأضواء الستة جيدًا',3.2);
 }
-function zhGigaActivateMoai(i){const m=zhGigaQuest.moai[i];if(!m||m.active)return;m.active=true;zhGigaQuest.activated++;m.mesh.userData.rune.visible=true;zhGigaSetLabelText(m.tag,'تم التفعيل ✓|المواي '+(i+1));m.mesh.traverse(o=>{if(o.material&&o.material.color&&o.material.color.getHex()===0x77766e){o.material=o.material.clone();o.material.emissive=new T.Color(0x243d48);o.material.emissiveIntensity=.42}});burst(m.pos.x,m.pos.y||0,m.pos.z,18,4,0x8feaff);sfx('lvl');note('تم تفعيل تمثال المواي '+zhGigaQuest.activated+'/3',2.4);if(zhGigaQuest.activated===3){const pool=[0,1,2,3,4,5,6,7,8];for(let k=pool.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[pool[k],pool[j]]=[pool[j],pool[k]]}zhGigaQuest.sequence=pool.slice(0,6);
+function zhGigaActivateMoai(i){const m=zhGigaQuest.moai[i];if(!m||m.active)return;m.active=true;m.animT=0;m.mesh.userData.baseGlow.material.opacity=.95;m.mesh.userData.rune.visible=true;zhGigaQuest.activated++;zhGigaSetLabelText(m.tag,'تم التفعيل ✓|المواي '+(i+1));m.mesh.traverse(o=>{if(o.material&&o.material.color&&o.material.color.getHex()===0x77766e){o.material=o.material.clone();o.material.emissive=new T.Color(0x243d48);o.material.emissiveIntensity=.42}});burst(m.pos.x,m.pos.y||0,m.pos.z,18,4,0x8feaff);sfx('lvl');note('تم تفعيل تمثال المواي '+zhGigaQuest.activated+'/3',2.4);if(zhGigaQuest.activated===3){const pool=[0,1,2,3,4,5,6,7,8];for(let k=pool.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[pool[k],pool[j]]=[pool[j],pool[k]]}zhGigaQuest.sequence=pool.slice(0,6);
   // Return to the middle and illuminate the exact path, one position at a time.
   me.x=0;me.z=0;me.y=0;camx=0;camz=0;me.inv=2;secretDoorUnlocked=true;secretDoorGroup.visible=true;secretLabel.visible=true;zhGigaSetLabelText(secretLabel,'باب المواي|اتبع تسلسل النور');zhGigaShowSequence(false);}
 }
@@ -2037,6 +2037,7 @@ function zhGigaUpdateAttacks(dt){
  }
 }
 function zhGigaUpdateQuest(dt){
+ for(const m of zhGigaQuest.moai){if(!m.active||m.animT<0||!m.mesh.visible)continue;m.animT+=dt;const t=Math.min(1,m.animT/1.35);m.mesh.position.y=(m.pos.y||0)-1.15+1.55*(1-Math.pow(1-t,3));if(m.animT>1.35){const fade=Math.min(1,(m.animT-1.35)/.65);m.mesh.traverse(o=>{if(o.isMesh&&o.material&&o!==m.mesh.userData.baseGlow){if(!o.userData.zhFadeMat){o.material=o.material.clone();o.material.transparent=true;o.userData.zhFadeMat=true}o.material.opacity=1-fade}});if(fade>=1){m.mesh.visible=false;m.animT=-1}}}
  if(!playing||menuOn)return;
  if(zhGigaQuest.phase==='preview'||zhGigaQuest.phase==='replay'){
   zhGigaQuest.previewClock-=dt;if(zhGigaQuest.previewClock<=0){const arr=zhGigaQuest.phase==='replay'?zhGigaRoomTiles:zhGigaCenterPads;arr.forEach(t=>zhGigaPulseTile(t,false));if(zhGigaQuest.previewIndex<zhGigaQuest.sequence.length){const idx=zhGigaQuest.sequence[zhGigaQuest.previewIndex++];zhGigaPulseTile(arr[idx],true);zhGigaQuest.previewClock=.78}else{zhGigaQuest.phase=zhGigaQuest.phase==='replay'?'puzzle':'seek';zhGigaQuest.previewClock=0;arr.forEach(t=>zhGigaPulseTile(t,false));note(zhGigaQuest.phase==='puzzle'?'اذهب للغرفة السرية وكرر نفس ترتيب الأضواء':'تم تفعيل الباب السري، اتبع المسار في الغرفة اليسرى',4)}}
