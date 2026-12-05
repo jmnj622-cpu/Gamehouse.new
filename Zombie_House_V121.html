@@ -212,7 +212,7 @@ const FIREBASE_CONFIG = {
   measurementId: "G-3YK16QZKD4"
 };
 const T=THREE,$=i=>document.getElementById(i),app=$('app'),touch='ontouchstart' in window;
-let adaptivePerformance=true,showPerfHud=true,renderScale=touch?.90:1,adaptiveSlow=0,adaptiveFast=0;
+let adaptivePerformance=true,showPerfHud=true,renderScale=touch ? .90 : 1,adaptiveSlow=0,adaptiveFast=0;
 try{const ap=localStorage.getItem('zh_perf_adaptive');if(ap!==null)adaptivePerformance=ap==='1';const sf=localStorage.getItem('zh_show_fps');if(sf!==null)showPerfHud=sf==='1'}catch(e){}
 const WP={knife:{n:'سكينة',mag:1,cd:.35,d:10,p:1,sp:0,rl:0,rg:2.4,melee:1},hammer:{n:'مطرقة التدمير',mag:1,cd:.42,d:500,p:1,sp:0,rl:0,rg:2.8,melee:1},chessShot:{n:'ذا روك',mag:2,cd:2.0,d:9999,p:1,sp:0,rl:0,rg:60,pierce:1},pistol:{n:'مسدس',c:200,mag:12,cd:.28,d:1,p:1,sp:.01,rl:1.1,rg:30},
  smg:{n:'SMG',c:200,mag:30,cd:.09,d:1,p:1,sp:.07,rl:1.5,rg:24},
@@ -1801,7 +1801,7 @@ window.getZombieHouseLastError=()=>window._zhStepFault||window._zhRenderFault||'
 function syncPerfControls(){const a=$('settingsAdaptive'),b=$('graphicsAdaptive'),f=$('settingsFps');if(a)a.checked=adaptivePerformance;if(b)b.checked=adaptivePerformance;if(f)f.checked=showPerfHud}
 function setAdaptivePerformance(on){adaptivePerformance=!!on;adaptiveSlow=0;adaptiveFast=0;try{localStorage.setItem('zh_perf_adaptive',adaptivePerformance?'1':'0')}catch(e){}syncPerfControls()}
 function setPerfHudVisible(on){showPerfHud=!!on;try{localStorage.setItem('zh_show_fps',showPerfHud?'1':'0')}catch(e){}const el=$('perfHud');if(el)el.style.display=showPerfHud&&playing&&!menuOn?'block':'none';syncPerfControls()}
-function optimizePerformanceNow(){setAdaptivePerformance(true);graphicsQuality=2;applyGraphicsQuality(2);renderScale=touch?.90:1;applyRenderScale();note('تم تفعيل الأداء المتوازن والأداء التلقائي الذكي',2.5)}
+function optimizePerformanceNow(){setAdaptivePerformance(true);graphicsQuality=2;applyGraphicsQuality(2);renderScale=touch ? .90 : 1;applyRenderScale();note('تم تفعيل الأداء المتوازن والأداء التلقائي الذكي',2.5)}
 function updatePerfLabel(){const el=$('perfHud');if(!el)return;el.textContent=room?'FPS: '+(el.dataset.fps||'--')+' • Ping: '+(pingMs===null?'--':pingMs+' ms'):'FPS: '+(el.dataset.fps||'--');}
 syncPerfControls();
 if($('settingsAdaptive'))$('settingsAdaptive').onchange=e=>setAdaptivePerformance(e.target.checked);
@@ -1856,7 +1856,7 @@ function updateAbdul(dt){
    if(d<scanBest&&losP(abdulModel.position.x,abdulModel.position.z,z.x,z.z)){scanBest=d;abdulCachedTarget=z}
   }
  }
- const target=abdulCachedTarget&&Z.get(abdulCachedTarget.id)===abdulCachedTarget&&abdulCachedTarget.st>0?abdulCachedTarget:null;
+ const target=abdulCachedTarget&&Z.get(abdulCachedTarget.id)===abdulCachedTarget&&abdulCachedTarget.st>=1?abdulCachedTarget:null;
  const best=target?Math.hypot(target.x-abdulModel.position.x,target.z-abdulModel.position.z):Infinity;
  if(target&&best<5.5)abdulModel.rotation.y=Math.atan2(target.x-abdulModel.position.x,target.z-abdulModel.position.z);
  else abdulModel.rotation.y=me.fa;
@@ -2168,8 +2168,8 @@ renderCharacterMenu();
 function loop(){requestAnimationFrame(loop);zombiePathBudget=1;if(!Number.isFinite(me.mo)||me.mo<0)me.mo=0;const now=performance.now(),dt=Math.min(.05,(now-t0)/1000);t0=now;fpsFrames++;if(now-fpsStamp>=1000){const fps=Math.round(fpsFrames*1000/(now-fpsStamp));fpsFrames=0;fpsStamp=now;$('perfHud').dataset.fps=String(fps);if(playing)updatePerfLabel();
  if(playing&&adaptivePerformance&&!document.hidden&&graphicsQuality<6){
   if(fps<36){adaptiveSlow++;adaptiveFast=0}else if(fps>53){adaptiveFast++;adaptiveSlow=0}else{adaptiveSlow=0;adaptiveFast=0}
-  if(adaptiveSlow>=2){const floor=touch?.62:.72;const next=Math.max(floor,renderScale-.09);if(next<renderScale){renderScale=next;applyRenderScale()}adaptiveSlow=0}
-  else if(adaptiveFast>=7){const cap=touch?.98:1.12;const next=Math.min(cap,renderScale+.035);if(next>renderScale){renderScale=next;applyRenderScale()}adaptiveFast=0}
+  if(adaptiveSlow>=2){const floor=touch ? .62 : .72;const next=Math.max(floor,renderScale-.09);if(next<renderScale){renderScale=next;applyRenderScale()}adaptiveSlow=0}
+  else if(adaptiveFast>=7){const cap=touch ? .98 : 1.12;const next=Math.min(cap,renderScale+.035);if(next>renderScale){renderScale=next;applyRenderScale()}adaptiveFast=0}
  }
  if(room){pingToken++;pingSentAt=performance.now();room.emit('ping',{id:pingToken});}}updateRockShots(dt);updateMinigun(dt);updateBossWarningVisuals(dt);updateAbdul(dt);
  if(playing&&!menuOn&&!(RL.open&&!room)&&!window._zhStepFault){const n=room?1:gs,simDt=Math.min(dt,.033);try{for(let i=0;i<n;i++)step(simDt);autoKnifeTick(simDt)}catch(stepErr){window._zhStepFault=String(stepErr&&stepErr.stack||stepErr);console.error('Zombie House simulation stopped safely:',stepErr);try{note('حدث خطأ أثناء بدء الجولة. تم إيقاف التحديث مؤقتًا بدل الشاشة السوداء. أرسل صورة رسالة الخطأ أو سجل التشخيص.',6)}catch(_){}}}
