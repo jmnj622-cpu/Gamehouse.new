@@ -757,7 +757,7 @@ function human2(shirt){const g=new T.Group(),sk=0xe8c9a0;
  const arms=[];[[.3,-.35],[-.3,.35]].forEach(([x,ry])=>{const a=new T.Group();arms.push(a);a.position.set(x,1.4,.02);a.rotation.order='YXZ';a.rotation.set(-1.05,ry,0);g.add(a);part(a,Cy(.065,.055,.6),shirt,0,-.31,0);part(a,Sp(.07),sk,0,-.63,0)});
  const guns={};Object.keys(WP).forEach(k=>{const q=gunMesh(k);
   // كل الأسلحة تتبع مفصل اليد اليمنى؛ لا تبقى مثبتة في جسم اللاعب أو تتحرك بإحداثيات منفصلة.
-  arms[1].add(q);q.position.set(0,-.625,.025);q.rotation.set(k==='knife'?1.05:1.34,k==='knife'?-.08:-.34,0);q.scale.setScalar(k==='sniper'||k==='lmg'||k==='minigun'||k==='heavyShotgun'? .82 : k==='hammer'||k==='shotgun'||k==='thunder'||k==='flame'||k==='venomCannon'? .86 : .9);
+  arms[1].add(q);q.position.set(0,-.625,.055);q.rotation.set(k==='knife'?1.05:1.08,k==='knife'?-.08:-.12,0);q.scale.setScalar(k==='sniper'||k==='lmg'||k==='minigun'||k==='heavyShotgun'? .82 : k==='hammer'||k==='shotgun'||k==='thunder'||k==='flame'||k==='venomCannon'? .86 : .9);q.userData.handMounted=true;
   guns[k]=q});
  g.userData={legs,guns,arms,torso,body,head,hair,eyes,mouth,beard,helmet,mask,scarf,medicMark,medicCross,armorL,armorR,hood,goggles,juggerHelmet,juggerFace,juggerStripe,juggerChest,juggerChestCore,juggerShoulderL,juggerShoulderR,juggerArmL,juggerArmR,juggerBelt,juggerKneeL,juggerKneeR};setGun(g,'pistol');scene.add(g);return g}
 function styleAvatar(m,ch,shirt){
@@ -863,12 +863,12 @@ function pose(h,ph,k,rel,run){const u=h.userData;let d=rel,sg=1;if(d>1.5708){d-=
   // Small alternating movement keeps the run animated without breaking grip.
   const bob=Math.sin(ph*2)*run;
   const sway=Math.sin(ph)*run;
-  u.arms[0].rotation.set(-1.12+ bob*.055,-.24+sway*.045,.12+ bob*.035);
-  u.arms[1].rotation.set(-1.18+ bob*.045,.22+sway*.055,-.16- bob*.045-recoil*.12);
+  u.arms[0].rotation.set(-1.12+ bob*.025,-.40+sway*.025,.22+ bob*.025);
+  u.arms[1].rotation.set(-1.12+ bob*.025,.18+sway*.025,-.12- bob*.025-recoil*.12);
  }else{
   // Keep the original quicker one-handed pistol running animation.
-  u.arms[0].rotation.set(-1.35*q-1.45*run+recoil*.08,-.35*q-.18*run,.08*run-recoil*.06);
-  u.arms[1].rotation.set(-1.35*q+(-.3+.9*s)*run-recoil*.48,.35*q+.72*run,-.48*run+recoil*.16);
+  u.arms[0].rotation.set(-1.35*q-1.45*run+recoil*.08,-.40*q-.12*run,.18*run-recoil*.06);
+  u.arms[1].rotation.set(-1.12*q+(-.3+.9*s)*run-recoil*.48,.18*q+.42*run,-.20*run+recoil*.16);
  }}
 // state
 let selectedCharacter='normal';
