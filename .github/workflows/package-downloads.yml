@@ -14,9 +14,12 @@ jobs:
       - name: Prepare clearly named player downloads
         run: |
           cp index.html "Zombie House.html"
-          mkdir itch-package
+          cp Zombie_House_V121.html "Zombie House V121.html"
+          mkdir itch-package v121-itch-package
           cp index.html "itch-package/Zombie House.html"
+          cp Zombie_House_V121.html "v121-itch-package/Zombie House V121.html"
           (cd itch-package && zip -j "../Zombie House - itch.io.zip" "Zombie House.html")
+          (cd v121-itch-package && zip -j "../Zombie House V121 - itch.io.zip" "Zombie House V121.html")
       - name: Upload downloadable files
         uses: actions/upload-artifact@v4
         with:
@@ -24,4 +27,6 @@ jobs:
           path: |
             Zombie House.html
             Zombie House - itch.io.zip
+            Zombie House V121.html
+            Zombie House V121 - itch.io.zip
           retention-days: 7
